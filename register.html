@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+    <a href="/" class="btn btn-outline-secondary btn-sm">← Back to Dashboard</a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow border-0 mt-2">
+            <div class="card-header bg-success text-white fw-bold py-3 px-4">
+                <span class="fs-5">Patient Registration</span>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label text-muted fw-bold small text-uppercase">Full Name</label>
+                        <input type="text" class="form-control form-control-lg" name="name" required
+                            placeholder="John Doe">
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <label class="form-label text-muted fw-bold small text-uppercase">Age</label>
+                            <input type="number" class="form-control form-control-lg" name="age" required
+                                placeholder="45">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted fw-bold small text-uppercase">Gender</label>
+                            <select class="form-select form-select-lg" name="gender" required>
+                                <option value="" disabled selected>Select...</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label text-muted fw-bold small text-uppercase">Contact Number</label>
+                        <input type="text" class="form-control form-control-lg" name="contact" required
+                            placeholder="+1 234 567 8900">
+                    </div>
+
+                    <button type="submit" class="btn btn-success btn-lg w-100 fw-bold shadow-sm">Complete
+                        Registration</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

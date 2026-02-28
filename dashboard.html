@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="text-primary fw-bold mb-0">Doctor / Admin Dashboard</h2>
+        <p class="text-muted">Manage patients and run diagnostic MRI scans.</p>
+    </div>
+    <a href="/register" class="btn btn-success fw-bold px-4 py-2 shadow-sm">+ Register New Patient</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-secondary text-white fw-bold py-3">
+        Registered Patients
+    </div>
+    <div class="card-body p-0 table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">ID</th>
+                    <th>Name</th>
+                    <th>Age/Gender</th>
+                    <th>Date Registered</th>
+                    <th class="text-end pe-4">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td class="ps-4 text-muted">#PT-{{ "%04d" | format(patient.id) }}</td>
+                    <td class="fw-bold">{{ patient.name }}</td>
+                    <td>{{ patient.age }} / {{ patient.gender }}</td>
+                    <td>{{ patient.date[:10] }}</td>
+                    <td class="text-end pe-4">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="/patient_reports/{{ patient.id }}" class="btn btn-sm btn-outline-info">📁 View
+                                Reports</a>
+                            <a href="/detect/{{ patient.id }}" class="btn btn-sm btn-primary shadow-sm">🔍 Run Scan</a>
+                            <form action="/delete_patient/{{ patient.id }}" method="POST"
+                                onsubmit="return confirm('WARNING: Are you sure you want to delete this patient and ALL their diagnostic reports? This cannot be undone.');">
+                                <button type="submit" class="btn btn-sm btn-danger shadow-sm">🗑️ Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center py-5 text-muted">
+                        No patients registered yet. Click "Register New Patient" to begin.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
